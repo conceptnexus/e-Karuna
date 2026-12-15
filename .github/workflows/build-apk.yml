@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract zip
+      - name: Extract zip & fix library names
         run: |
           unzip -o e-karuna.zip -d temp_app
           if [ -f temp_app/build.gradle.kts ]; then
@@ -18,6 +18,7 @@ jobs:
           else
             cp -rf temp_app/*/* .
           fi
+          find . -type f \( -name "*.kts" -o -name "*.toml" \) -exec sed -i 's/androidx.compose.material.icons:material-icons-extended/androidx.compose.material:material-icons-extended:1.7.6/g' {} +
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
