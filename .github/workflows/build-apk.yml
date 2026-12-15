@@ -7,39 +7,26 @@ jobs:
 build:
 runs-on: ubuntu-latest
 steps:
-• 
-name: Checkout repository
-uses: actions/checkout@v4
-• 
-name: Extract e-karuna.zip
+- uses: actions/checkout@v4
+- name: Extract zip
 run: |
-unzip -o e-karuna.zip -d extracted_project
-if [ -f extracted_project/build.gradle.kts ]; then
-cp -rf extracted_project/* .
+unzip -o e-karuna.zip -d temp_app
+if [ -f temp_app/build.gradle.kts ]; then
+cp -rf temp_app/* .
 else
-SUBDIR=$(find extracted_project -maxdepth 2 -name "build.gradle.kts" -exec dirname {} ; | head -n 1)
-cp -rf "$SUBDIR"/* .
+cp -rf temp_app// .
 fi
-• 
-name: Set up JDK 17
-uses: actions/setup-java@v4
+- uses: actions/setup-java@v4
 with:
 java-version: '17'
 distribution: 'temurin'
-• 
-name: Setup Android SDK
-uses: android-actions/setup-android@v3
-• 
-name: Setup Gradle
-uses: gradle/actions/setup-gradle@v4
+- uses: android-actions/setup-android@v3
+- uses: gradle/actions/setup-gradle@v4
 with:
 gradle-version: '8.7'
-• 
-name: Build Debug APK
+- name: Build APK
 run: gradle assembleDebug --stacktrace
-• 
-name: Upload e-Karuna APK
-uses: actions/upload-artifact@v4
+- uses: actions/upload-artifact@v4
 with:
 name: e-Karuna-APK
 path: |
