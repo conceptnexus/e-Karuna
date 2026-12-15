@@ -1,35 +1,37 @@
 name: Build e-Karuna Debug APK
+
 on:
-push:
-branches: [ "main", "master" ]
-workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- name: Extract zip
-run: |
-unzip -o e-karuna.zip -d temp_app
-if [ -f temp_app/build.gradle.kts ]; then
-cp -rf temp_app/* .
-else
-cp -rf temp_app// .
-fi
-- uses: actions/setup-java@v4
-with:
-java-version: '17'
-distribution: 'temurin'
-- uses: android-actions/setup-android@v3
-- uses: gradle/actions/setup-gradle@v4
-with:
-gradle-version: '8.7'
-- name: Build APK
-run: gradle assembleDebug --stacktrace
-- uses: actions/upload-artifact@v4
-with:
-name: e-Karuna-APK
-path: |
-e-Karuna.apk
-app/build/outputs/apk/debug/app-debug.apk
-if-no-files-found: error
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip
+        run: |
+          unzip -o e-karuna.zip -d temp_app
+          if [ -f temp_app/build.gradle.kts ]; then
+            cp -rf temp_app/* .
+          else
+            cp -rf temp_app/*/* .
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build APK
+        run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e-Karuna-APK
+          path: |
+            e-Karuna.apk
+            app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
