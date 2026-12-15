@@ -18,7 +18,8 @@ jobs:
           else
             cp -rf temp_app/*/* .
           fi
-          find . -type f \( -name "*.kts" -o -name "*.toml" \) -exec sed -i 's/androidx.compose.material.icons:material-icons-extended/androidx.compose.material:material-icons-extended:1.7.6/g' {} +
+          find . -type f \( -name "*.kts" -o -name "*.toml" \) -exec sed -i 's/androidx\.compose\.material\.icons/androidx.compose.material/g' {} +
+          find . -type f -name "*.kts" -exec sed -i 's/material-icons-extended")/material-icons-extended:1.7.6")/g' {} +
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
